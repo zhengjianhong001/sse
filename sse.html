@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSE 示例</title>
+</head>
+
+<body>
+    <div id="output"></div>
+    <script>
+        const eventSource = new EventSource('/sse');
+
+        eventSource.onmessage = function (event) {
+            const output = document.getElementById('output');
+            const newMessage = document.createElement('p');
+            newMessage.textContent = event.data;
+            output.appendChild(newMessage);
+        };
+
+        eventSource.onerror = function (error) {
+            console.error('SSE 连接出错:', error);
+        };
+    </script>
+</body>
+
+</html>
